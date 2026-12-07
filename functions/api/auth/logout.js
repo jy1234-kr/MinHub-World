@@ -1,0 +1,4 @@
+const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
+const enc=new TextEncoder(),hash=async value=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(value))),b=>b.toString(16).padStart(2,"0")).join("");
+const readCookie=request=>(request.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("mh_world_owner="))?.slice(15)||"";
+export async function onRequest({request,env}){if(request.method!=="POST")return json({error:"Method not allowed"},405,{allow:"POST"});const token=readCookie(request);if(token)await env.DB.prepare("DELETE FROM world_sessions WHERE token_hash=?").bind(await hash(token)).run();return json({ok:true},200,{"set-cookie":"mh_world_owner=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"});}

@@ -18,7 +18,7 @@ export async function onRequest({request,env}){
   const body=await request.json().catch(()=>null);if(!body||typeof body!=="object")return json({error:"요청 형식이 올바르지 않습니다."},400);
   const name=String(body.name||"").trim().replace(/\s+/g," ").slice(0,32),joinCode=String(body.joinCode||randomCode()).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12),mode=body.mode==="creative"?"creative":"survival";
   if(name.length<2)return json({error:"월드 이름은 2자 이상 입력하세요."},400);
-  if(!/^[A-Z0-9]{4,12}$/.test(joinCode))return json({error:"Eaglercraft Shared World 참가 코드를 4~12자 영문·숫자로 입력하세요."},400);
+  if(!/^[A-Z0-9]{4,12}$/.test(joinCode))return json({error:"초대 코드는 4~12자 영문·숫자로 입력하세요."},400);
   const ip=request.headers.get("CF-Connecting-IP")||"unknown",limitKey=await hash(ip);
   const limit=await env.DB.prepare("SELECT count,window_start FROM room_rate_limits WHERE key=?").bind(limitKey).first();
   if(limit&&now-limit.window_start<86400000&&limit.count>=10)return json({error:"하루 월드 등록 한도(10회)에 도달했습니다."},429);

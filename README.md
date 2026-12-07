@@ -1,24 +1,30 @@
 # MinHub World
 
-MinHub 계정으로 이용하는 Eaglercraft 기반 브라우저 마인크래프트 허브의 별도 저장소입니다.
+MinHub 계정 기반 Eaglercraft 서버 디렉터리의 별도 저장소입니다.
 
-## 현재 포함된 기능
-- 반응형 MinHub World 랜딩 페이지
-- Cloudflare Worker + Durable Object 기반 월드 대기실 API
-- 월드 생성 및 목록 조회
-
-## 아직 연결해야 하는 기능
-1. **Eaglercraft 클라이언트**: 사용 권한과 배포 조건을 확인한 클라이언트 빌드를 `game/index.html` 경로에 배치하고, 게임 실행 링크를 연결합니다. 이 저장소에는 클라이언트 바이너리를 임의로 포함하지 않습니다.
-2. **실제 멀티플레이**: 현재 월드 목록/생성은 대기실 기능입니다. 게임 내 접속은 선택한 Eaglercraft 버전의 Shared Worlds 또는 호환 서버 방식에 맞춰 별도로 구현해야 합니다. 현재 API만으로 게임 서버가 실행되는 것은 아닙니다.
-3. **MinHub SSO**: MinHub 인증 서비스의 실제 엔드포인트와 토큰 검증 방식을 확인한 뒤 일회용 인증 코드 교환을 연결합니다. Minecraft 사이트가 MinHub 비밀번호를 직접 받거나 저장하면 안 됩니다.
-
-## Cloudflare 배포
-- Cloudflare에서 이 저장소를 Pages/Workers 프로젝트로 연결합니다.
-- Wrangler 설정과 Durable Objects 지원 상태를 확인하고 배포합니다.
-- 무료 요금제에는 요청량 및 저장공간 제한이 적용될 수 있습니다.
+## 현재 구현
+- Cloudflare Pages 정적 사이트 및 Pages Functions API
+- Cloudflare D1 기반 월드 등록/목록/상세 조회
+- 10자리 참가 코드 발급
+- 서버 주소(WSS)와 Survival/Creative 정보 저장
+- 생성 IP 기준 일일 등록 제한(10회), 소유자 쿠키 기반 삭제 API
+- 반응형 다크 UI, 보안 헤더
 
 ## API
-- `GET /api/rooms`: 월드 목록
-- `POST /api/rooms` JSON `{"name":"월드 이름"}`: 월드 대기실 생성
+- `GET /api/rooms` : 최근 등록된 월드 최대 100개
+- `GET /api/rooms?id=CODE` : 월드 상세 조회
+- `POST /api/rooms` : JSON `{ "name": "...", "serverAddress": "wss://...", "mode": "survival" }`
+- `DELETE /api/rooms` : 생성자 쿠키와 `{ "id": "..." }`로 삭제
 
-이 프로젝트는 초기 골격이며, 실제 게임 연결과 SSO는 아직 완료되지 않았습니다.
+## 중요한 제한
+이 프로젝트는 월드 목록과 서버 접속 정보를 관리합니다. Cloudflare Pages/Functions는 Minecraft/Eaglercraft 게임 서버 프로세스를 실행하지 않습니다. 실제 멀티플레이를 위해서는 Eaglercraft 호환 서버 소프트웨어를 별도 VPS/서버에서 실행하고, TLS가 적용된 WSS 주소를 등록해야 합니다. 이 저장소에는 아직 검증된 Eaglercraft 게임 클라이언트가 포함되어 있지 않으므로 게임 실행 버튼을 실제 플레이 기능으로 표시하지 않습니다.
+
+## MinHub SSO
+MinHub 2 Worker에는 기존 계정 로그인과 일회용 코드 교환 흐름이 존재합니다. Minecraft 서비스용 코드 발급/소비 경로는 아직 추가되지 않았으므로 현재 사이트는 계정 로그인을 강제하지 않습니다. 비밀번호를 이 사이트에 직접 입력하도록 만들지 않습니다.
+
+## Cloudflare
+Pages project: `minhub-world`
+D1 binding: `DB`
+D1 database: `minhub-world`
+
+Cloudflare Pages project settings must retain the production and preview D1 binding named `DB`.

@@ -16,7 +16,7 @@ export async function onRequest({request,env}){
  if(request.method==="POST"){
   const user=await getUser(request,env);if(!user)return json({error:"월드 등록은 MinHub 로그인 후 이용할 수 있습니다.",loginRequired:true},401);
   const body=await request.json().catch(()=>null);if(!body||typeof body!=="object")return json({error:"요청 형식이 올바르지 않습니다."},400);
-  const name=String(body.name||"").trim().replace(/\s+/g," ").slice(0,32),joinCode=String(body.joinCode||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12),mode=body.mode==="creative"?"creative":"survival";
+  const name=String(body.name||"").trim().replace(/\s+/g," ").slice(0,32),joinCode=String(body.joinCode||randomCode()).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12),mode=body.mode==="creative"?"creative":"survival";
   if(name.length<2)return json({error:"월드 이름은 2자 이상 입력하세요."},400);
   if(!/^[A-Z0-9]{4,12}$/.test(joinCode))return json({error:"Eaglercraft Shared World 참가 코드를 4~12자 영문·숫자로 입력하세요."},400);
   const ip=request.headers.get("CF-Connecting-IP")||"unknown",limitKey=await hash(ip);

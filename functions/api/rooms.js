@@ -9,7 +9,7 @@ export async function onRequest({request,env}){
  const url=new URL(request.url),now=Date.now();
  if(request.method==="GET"){
   const id=(url.searchParams.get("id")||"").toUpperCase();
-  if(id){const room=await env.DB.prepare("SELECT id,name,join_code AS joinCode,connection_type AS connectionType,mode,owner_username AS owner,owner_user_id AS ownerUserId,created_at AS createdAt FROM rooms WHERE id=?").bind(id).first();if(!room)return json({error:"월드를 찾을 수 없습니다."},404);const account=await getUser(request,env);return json({room:{...room,isOwner:!!account&&String(account.id)===String(room.ownerUserId)}});}
+  if(id){const room=await env.DB.prepare("SELECT id,name,join_code AS joinCode,connection_type AS connectionType,mode,owner_username AS owner,owner_user_id AS ownerUserId,created_at AS createdAt FROM rooms WHERE id=?").bind(id).first();if(!room)return json({error:"월드를 찾을 수 없습니다."},404);const account=await getUser(request,env);const {ownerUserId,...publicRoom}=room;return json({room:{...publicRoom,isOwner:!!account&&String(account.id)===String(ownerUserId)}});}
   const result=await env.DB.prepare("SELECT id,name,join_code AS joinCode,connection_type AS connectionType,mode,owner_username AS owner,created_at AS createdAt FROM rooms WHERE join_code IS NOT NULL ORDER BY created_at DESC LIMIT 100").all();
   return json({rooms:result.results||[]});
  }

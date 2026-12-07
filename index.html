@@ -1,47 +1,17 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101410">
-  <meta name="description" content="MinHub World - MinWorld 브라우저 블록 월드와 실시간 멀티플레이">
-  <title>MinHub World</title>
-  <link rel="stylesheet" href="/style.css">
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101410">
+<meta name="description" content="MinWorld — Eaglercraft browser game portal">
+<title>MinWorld — MinHub</title><link rel="stylesheet" href="/style.css">
+<style>
+.portal{max-width:1050px;margin:70px auto;padding:0 22px}.hero{border:1px solid #3b4638;background:#171d17;padding:42px;position:relative}.eyebrow{color:#a7c77c;font-size:11px;letter-spacing:2px}.hero h1{font-size:clamp(36px,7vw,70px);line-height:1.02;margin:16px 0}.hero h1 span{color:#a7c77c}.hero p{max-width:620px;color:#a3ad9e;line-height:1.8}.launch{display:inline-block;margin-top:22px;background:#b7d58a;color:#172015;padding:14px 22px;text-decoration:none;font-weight:800}.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:38px;color:#879282;font-size:11px}.section{margin-top:24px;border-top:1px solid #3a4437;padding-top:18px;color:#9aa596;font-size:12px;line-height:1.8}.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #303a2e}.topbar a{color:#aab5a5;text-decoration:none;font-size:12px}.brand{font-weight:800;letter-spacing:1.5px;color:#eef2e9!important}.brand span{color:#a7c77c}
+@media(max-width:600px){.portal{margin:28px auto;padding:0 12px}.hero{padding:24px 18px}.meta{gap:12px}.topbar{padding:15px 12px}}
+</style></head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/">MINHUB<span>/WORLD</span></a>
-    <nav><span id="account-status">계정 확인 중</span><a id="account-link" href="https://minhub2.mintube.workers.dev/go/minworld">MinHub 계정으로 로그인</a><button id="logout" class="quiet" hidden>로그아웃</button><a href="#worlds">월드 목록</a><a href="#create">월드 등록</a></nav>
-  </header>
-  <main>
-    <section class="hero">
-      <p class="eyebrow">MINWORLD · BROWSER BLOCK SANDBOX</p>
-      <h1>블록을 만들고<br><span>친구와 함께하자.</span></h1>
-      <p class="sub">브라우저에서 월드를 만들고 초대 링크로 친구와 함께 건설하세요.</p>
-      <div class="actions"><a class="primary" href="#worlds">월드 찾기 <span>↘</span></a><a class="secondary" href="#create">새 월드 등록</a></div>
-      <div class="hero-meta"><span>01 / Original Block Sandbox</span><span>02 / 실시간 P2P</span><span>03 / 자동 월드 저장</span></div>
-    </section>
-    <section class="section" id="worlds">
-      <div class="section-head"><div><p class="eyebrow">PUBLIC ROOMS</p><h2>열린 월드</h2></div><button id="refresh" class="quiet">↻ 새로고침</button></div>
-      <p id="notice" class="notice" role="status">목록을 불러오는 중…</p>
-      <div id="rooms" class="rooms"></div>
-    </section>
-    <section class="section create-section" id="create">
-      <div class="section-head"><div><p class="eyebrow">CREATE A SHARED WORLD</p><h2>블록 월드 등록</h2></div><span class="counter">P2P / 01</span></div>
-      <div class="create-guide"><p>MinWorld는 자체 제작 브라우저 게임입니다. 월드 생성 후 초대 링크를 공유하면 친구가 접속해 함께 블록을 편집할 수 있습니다.</p><a class="secondary" href="/game/">MinHub에서 게임 실행</a></div>
-      <form id="create-form">
-        <div class="field"><label for="room-name">월드 이름</label><input id="room-name" name="name" maxlength="32" minlength="2" placeholder="예: 친구들과 생존하기" required></div>
-        <div class="field"><label for="join-code">초대 코드 (선택)</label><input id="join-code" name="joinCode" maxlength="12" autocomplete="off" placeholder="비워두면 자동 생성"></div>
-        <div class="field"><label for="mode">게임 모드</label><select id="mode" name="mode"><option value="survival">Survival</option><option value="creative">Creative</option></select></div>
-        <button class="primary submit" type="submit">월드 등록 <span>＋</span></button>
-      </form>
-      <p class="form-note">호스트 브라우저가 월드를 실행하며 참가자끼리 WebRTC로 연결됩니다. 호스트가 나가면 실시간 연결은 종료되지만 저장된 월드는 다시 불러올 수 있습니다.</p>
-    </section>
-    <section class="technical-note">
-      <span class="note-mark">i</span><div><strong>실시간 연결 구조</strong><p>게임 상태는 WebRTC 데이터 채널로 참가자 사이에 동기화됩니다. 월드 소유자의 저장 데이터는 MinHub D1에 보관되며, 호스트가 다시 열어 이어서 플레이할 수 있습니다.</p></div>
-    </section>
-  </main>
-  <footer><span>MINHUB / WORLD</span><span>Independent game service · 2026</span></footer>
-  <script src="/app.js" defer></script>
-</body>
-</html>
+<header class="topbar"><a class="brand" href="/">MINHUB<span>/WORLD</span></a><nav><a href="https://minhub2.mintube.workers.dev/go/minworld">MinHub 계정</a></nav></header>
+<main class="portal">
+<section class="hero"><p class="eyebrow">MINHUB 2 / GAME PORTAL</p><h1>YOUR WORLD.<br><span>YOUR SERVER.</span></h1><p>MinWorld에서 Eaglercraft 브라우저 클라이언트를 실행하세요. 게임은 MinWorld 페이지 안에서 열리며, 공유할 때는 MinWorld 주소를 사용합니다.</p><a class="launch" href="/game/">게임 실행 ↗</a><div class="meta"><span>01 / EAGLERCRAFT CLIENT</span><span>02 / BROWSER PLAY</span><span>03 / MINHUB LINK</span></div></section>
+<section class="section"><strong>멀티플레이 안내</strong><br>게임 안의 Multiplayer 및 Shared Worlds 기능을 사용하세요. 월드 초대 코드와 접속 방법은 Eaglercraft 클라이언트에서 제공하는 기능을 따릅니다. MinWorld의 별도 방 코드와는 호환되지 않습니다.</section>
+</main>
+</body></html>

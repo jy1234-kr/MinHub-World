@@ -1,7 +1,50 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101410"><title>공유 월드 참가 | MinHub World</title><link rel="stylesheet" href="/style.css"></head><body>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101410">
+<title>MinHub World — 게임 실행</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.game-shell{width:min(1180px,calc(100% - 32px));margin:36px auto 80px}
+.game-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #343a34;padding:0 0 16px;margin-bottom:20px}
+.game-stage{min-height: min(68vh,680px);background:#080b09;border:1px solid #394039;display:grid;place-items:center;padding:28px}
+.game-state{max-width:620px;text-align:left}
+.game-state h2{font-size:clamp(26px,5vw,44px);margin:0 0 12px}
+.game-state p{color:#aeb7ad;line-height:1.7}
+.game-state code{color:#d4e6c8}
+.game-frame{width:100%;height:min(68vh,680px);border:0;background:#000}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
 <header class="topbar"><a class="brand" href="/">MINHUB<span>/WORLD</span></a><nav><a href="/">월드 목록</a><a href="/#create">월드 등록</a></nav></header>
-<main><section class="hero"><p class="eyebrow">EAGLERCRAFT / SHARED WORLD</p><h1 id="title">공유 월드<br><span>불러오는 중</span></h1><p class="sub" id="subtitle">초대 코드로 호스트의 브라우저 월드에 연결합니다.</p><div class="actions"><a id="launch" class="primary" href="https://dev.eaglercraft.com/play?version=1.8.8" target="_blank" rel="noopener">Eaglercraft 실행 ↗</a><a class="secondary" href="/">목록으로</a></div></section>
-<section class="section"><div class="section-head"><div><p class="eyebrow">INVITATION</p><h2>초대 코드</h2></div><span class="counter" id="mode"></span></div><div class="invite-panel"><div id="code" class="invite-code">------</div><button id="copy" class="primary">코드 복사</button></div><div class="join-steps"><h3>접속 방법</h3><ol><li>위의 <b>Eaglercraft 실행</b>을 누릅니다.</li><li>게임 메뉴에서 <b>Multiplayer → Direct Connect → Join Shared World</b>로 이동합니다.</li><li>위 초대 코드를 입력하고 <b>Join World</b>를 누릅니다.</li></ol></div><p class="form-note">이 월드는 별도 Java 서버가 아닌 Eaglercraft Shared Worlds입니다. 호스트가 게임을 켜고 공유 월드를 유지해야 접속할 수 있습니다.</p></section></main><footer><span>MINHUB / WORLD</span><span>PEER-TO-PEER SHARED WORLD</span></footer>
+<main class="game-shell">
+<div class="game-toolbar"><div><p class="eyebrow">MINHUB LOCAL CLIENT</p><h1 id="world-title">게임 실행</h1></div><a class="secondary" href="/">나가기</a></div>
+<section class="game-stage" id="stage">
+<div class="game-state" id="client-state">
+<p class="eyebrow">CLIENT PACKAGE STATUS</p>
+<h2>MinHub 게임 클라이언트 준비 중</h2>
+<p>이 화면은 외부 게임 사이트로 이동하지 않습니다. 자체 호스팅 클라이언트 파일이 <code>/client/</code> 경로에 배치되면 이 화면 안에서 실행하도록 연결됩니다.</p>
+<p>현재 저장소에는 재배포 권한이 확인된 완성 클라이언트 빌드가 없어 게임 실행 파일을 아직 포함하지 않았습니다. 파일이 없는 상태에서 실행되는 것처럼 표시하지 않도록 대기 화면을 표시합니다.</p>
+</div>
+<iframe id="client-frame" class="game-frame hidden" title="MinHub Eaglercraft Client" allow="fullscreen; gamepad" referrerpolicy="same-origin"></iframe>
+</section>
+<p class="form-note" id="world-note">공유 월드에 참가하려면 클라이언트 빌드가 배치된 뒤 초대 코드 입력 기능을 연결해야 합니다.</p>
+</main>
 <script>
-(async()=>{const id=new URLSearchParams(location.search).get("room"),title=document.querySelector("#title"),subtitle=document.querySelector("#subtitle"),code=document.querySelector("#code"),mode=document.querySelector("#mode"),copy=document.querySelector("#copy");if(!id){title.innerHTML="월드 코드가<br><span>필요합니다.</span>";subtitle.textContent="목록에서 참가할 공유 월드를 선택하세요.";return;}try{const response=await fetch("/api/rooms?id="+encodeURIComponent(id));const data=await response.json();if(!response.ok)throw new Error(data.error||"월드 조회 실패");const room=data.room;title.textContent=room.name;subtitle.textContent="호스트: "+(room.owner||"MinHub 사용자");code.textContent=room.joinCode;mode.textContent=room.mode==="creative"?"CREATIVE":"SURVIVAL";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(room.joinCode);copy.textContent="복사 완료";}catch{copy.textContent="코드: "+room.joinCode;}});}catch(error){title.textContent="월드를 찾을 수 없습니다.";subtitle.textContent=error.message;}})();
-</script></body></html>
+(async()=>{
+ const params=new URLSearchParams(location.search),roomId=params.get("room");
+ if(!roomId)return;
+ try{
+  const res=await fetch("/api/rooms?id="+encodeURIComponent(roomId));
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error||"월드 정보를 불러오지 못했습니다.");
+  document.querySelector("#world-title").textContent=data.room.name;
+  document.querySelector("#world-note").textContent="초대 코드: "+data.room.joinCode+" · 클라이언트 준비 후 게임 내 Shared Worlds 메뉴에서 입력할 수 있습니다.";
+ }catch(e){document.querySelector("#world-note").textContent=e.message;}
+})();
+</script>
+</body>
+</html>

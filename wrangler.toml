@@ -1,16 +1,8 @@
-name = "minhub-world"
-main = "worker/index.js"
-compatibility_date = "2026-12-01"
+name = "minhub-world-pages"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-07"
 
-[assets]
-directory = "."
-binding = "ASSETS"
-not_found_handling = "single-page-application"
-
-[[durable_objects.bindings]]
-name = "ROOMS"
-class_name = "RoomRegistry"
-
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["RoomRegistry"]
+[[d1_databases]]
+binding = "DB"
+database_name = "minhub-world"
+database_id = "912d028e-7a2e-478e-bbc5-f1309b9fe0fc"

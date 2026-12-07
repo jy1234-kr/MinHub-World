@@ -1,33 +1,48 @@
 # MinHub World
 
-MinHub 계정 기반 Eaglercraft Shared Worlds 디렉터리 및 자체 호스팅 게임 실행 화면.
+MinHub 계정으로 로그인해 브라우저에서 실행하는 독립형 블록 샌드박스입니다.
 
-## 현재 상태
-- Pages: MinHub World 웹 UI 및 API
-- D1: 월드 목록, 초대 코드, 소유자 정보
-- SSO: MinHub 2 계정 연동
-- `/game/`: MinHub 내부 게임 실행 화면
-- `/client/`: 자체 호스팅 클라이언트 배치 경로(현재 빌드 파일 미포함)
+## 배포
 
-## 게임 클라이언트 배포
-현재 저장소에는 배포 권한이 확인된 완성 클라이언트 빌드가 포함되어 있지 않습니다. 따라서 게임 실행 화면은 외부 게임 사이트로 리다이렉트하지 않고, 클라이언트 파일이 없음을 명시합니다.
+- Cloudflare Pages project: `minhub-world`
+- Production URL: https://minhub-world.pages.dev
+- Game URL: https://minhub-world.pages.dev/game/
+- D1 binding: `DB`
+- D1 database: `minhub-world`
+- MinHub 2 SSO entry: `https://minhub2.mintube.workers.dev/go/minworld`
 
-EaglercraftX 소스 저장소의 빌드 안내를 검토할 때는 해당 버전의 LICENSE와 Minecraft 리소스 배포 조건을 먼저 확인해야 합니다. 소스 코드가 공개되어 있다는 사실만으로 완성 게임 파일의 재배포 권한이 생기는 것은 아닙니다.
+## 구현 기능
 
-검증된 클라이언트 빌드를 확보한 경우 정적 클라이언트 파일을 `client/` 아래에 배치하고, 이 디렉터리의 안내 페이지를 실제 클라이언트 진입점으로 교체합니다. 파일명과 로딩 방식은 빌드 산출물에 맞춰 확인해야 합니다.
+- MinHub 2 공통 계정 SSO 로그인 및 로그아웃
+- 월드 생성, 공개 목록, 초대 링크 및 코드
+- 자체 제작 아이소메트릭 블록 게임 클라이언트 (`/game/`)
+- 잔디, 흙, 돌, 나무, 모래, 물 블록 선택 및 설치
+- 플레이어 이동, 모바일 방향 버튼
+- WebRTC DataChannel 기반 호스트-참가자 상태 동기화
+- D1 기반 WebRTC 시그널링 API (`/api/rtc`)
+- 월드 저장 및 다시 불러오기 (`/api/world`)
+- 호스트가 재접속하면 이전 시그널링 세션을 초기화
+- 초대 링크로 참가하는 공개 게스트 플로우
 
-## 공유 월드 모델
-- Shared Worlds는 호스트 브라우저에서 월드를 실행하는 P2P 모델입니다.
-- MinHub는 방 이름과 초대 코드 등 디렉터리 메타데이터를 저장합니다.
-- MinHub Pages/Workers는 게임 월드를 24시간 실행하는 서버가 아닙니다.
-- 호스트가 브라우저를 종료하면 공유 월드 연결도 종료됩니다.
+## 게임 동작 모델
+
+호스트 브라우저가 월드의 권한 있는 상태를 관리합니다. 참가자는 초대 링크로 접속하고, D1 시그널링을 통해 WebRTC 연결을 협상한 다음 데이터 채널로 월드 변경과 플레이어 위치를 주고받습니다. 호스트 월드 데이터는 D1에 저장되며 호스트가 다시 열어 이어서 플레이할 수 있습니다.
+
+STUN을 이용한 직접 P2P 연결이 기본입니다. 네트워크의 NAT/방화벽 설정에 따라 일부 환경에서는 직접 연결이 실패할 수 있으며, 이 경우 별도의 TURN 릴레이 구성이 필요합니다. 호스트 브라우저가 종료되면 실시간 플레이 세션은 종료되지만 마지막 저장 데이터는 유지됩니다.
+
+## 클라이언트 및 라이선스
+
+현재 포함된 게임은 MinWorld를 위해 새로 작성한 독립형 블록 샌드박스입니다. Eaglercraft/Minecraft 게임 파일이나 Minecraft 리소스는 포함하지 않습니다. Eaglercraft 호환 클라이언트를 별도로 추가하려면 해당 빌드와 리소스의 재배포 권한 및 라이선스가 확인되어야 합니다.
 
 ## API
-- GET /api/rooms
-- GET /api/rooms?id=MINHUB_ID
-- POST /api/rooms
-- DELETE /api/rooms
 
-## Cloudflare
-Pages project: minhub-world
-D1 binding: DB
+- `GET /api/rooms` — 공개 월드 목록
+- `GET /api/rooms?id=ROOM_ID` — 월드 정보
+- `POST /api/rooms` — 로그인 사용자 월드 생성
+- `DELETE /api/rooms` — 소유자 월드 삭제
+- `GET /api/rtc?room=ROOM_ID&peer=PEER_ID&since=ID` — 피어 및 시그널링 메시지 조회
+- `POST /api/rtc?room=ROOM_ID` — 피어 참가/퇴장 및 WebRTC 시그널링
+- `GET /api/world?room=ROOM_ID` — 저장 월드 읽기
+- `PUT /api/world?room=ROOM_ID` — 소유자 월드 저장
+
+RTC 피어와 메시지 테이블, 월드 저장 테이블은 첫 API 요청 시 D1에 자동 생성됩니다.

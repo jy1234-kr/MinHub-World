@@ -1,55 +1,11 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101410">
-<title>MinHub World — 게임 실행</title>
-<link rel="stylesheet" href="/style.css">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101410"><title>MinWorld — 브라우저 블록 월드</title><link rel="stylesheet" href="/style.css">
 <style>
-.game-shell{width:min(1180px,calc(100% - 32px));margin:36px auto 80px}
-.game-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #343a34;padding:0 0 16px;margin-bottom:20px}
-.game-stage{min-height: min(68vh,680px);background:#080b09;border:1px solid #394039;display:grid;place-items:center;padding:28px}
-.game-state{max-width:620px;text-align:left}
-.game-state h2{font-size:clamp(26px,5vw,44px);margin:0 0 12px}
-.game-state p{color:#aeb7ad;line-height:1.7}
-.game-state code{color:#d4e6c8}
-.game-frame{width:100%;height:min(68vh,680px);border:0;background:#000}
-.hidden{display:none!important}
-</style>
-</head>
-<body>
-<header class="topbar"><a class="brand" href="/">MINHUB<span>/WORLD</span></a><nav><a href="/">월드 목록</a><a href="/#create">월드 등록</a></nav></header>
+.game-shell{max-width:1180px;margin:28px auto 60px;padding:0 18px}.lobby{max-width:680px;margin:50px auto;padding:28px;background:#171d17;border:1px solid #354034}.lobby h1{font-size:38px;margin:0 0 12px}.lobby p{color:#9aa795;line-height:1.7}.lobby-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.lobby input{width:100%;height:44px;background:#0d120d;color:#edf2e8;border:1px solid #354034;padding:0 12px;margin:8px 0}.lobby button{width:100%;margin-top:8px}.game-ui{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px}.game-main{min-width:0}.gamebar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #354034}.gamebar strong{font-size:13px}.gamebar span{font-size:11px;color:#9aa795}.stage{position:relative;background:#9bc2a0;border:1px solid #354034;overflow:hidden}.stage canvas{display:block;width:100%;height:min(66vh,620px);touch-action:pan-y}.side{background:#171d17;border:1px solid #354034;padding:14px}.side h3{font-size:12px;letter-spacing:1px;margin:0 0 12px}.blocks{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.blocks button,.toolbtn,.mobile-controls button{background:#202920;color:#edf2e8;border:1px solid #3b473a;padding:10px 7px;font-size:11px;cursor:pointer}.blocks button.active{border-color:#b7e36a;color:#b7e36a}.toolset{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0}.sharebox{display:flex;gap:5px;margin-top:8px}.sharebox input{min-width:0;width:100%;background:#0d120d;color:#b7e36a;border:1px solid #354034;padding:8px;font-size:10px}.side p{font-size:10px;color:#9aa795;line-height:1.6}.mobile-controls{display:none;grid-template-columns:repeat(3,44px);justify-content:center;gap:5px;margin-top:10px}.mobile-controls button{height:42px;font-size:16px}.hidden{display:none!important}.notice{min-height:20px;color:#b7e36a;font-size:11px;margin:10px 0}@media(max-width:760px){.game-ui{grid-template-columns:1fr}.side{order:2}.stage canvas{height:55vh}.mobile-controls{display:grid}.lobby-grid{grid-template-columns:1fr}.gamebar{align-items:flex-start;flex-direction:column}.game-shell{padding:0 10px}.lobby{margin:20px auto;padding:20px}}
+</style></head><body>
+<header class="topbar"><a class="brand" href="/">MINHUB<span>/WORLD</span></a><nav><a href="/">월드 목록</a><a href="https://minhub2.mintube.workers.dev">MinHub</a></nav></header>
 <main class="game-shell">
-<div class="game-toolbar"><div><p class="eyebrow">MINHUB LOCAL CLIENT</p><h1 id="world-title">게임 실행</h1></div><a class="secondary" href="/">나가기</a></div>
-<section class="game-stage" id="stage">
-<div class="game-state" id="client-state">
-<p class="eyebrow">CLIENT PACKAGE STATUS</p>
-<h2>MinHub 게임 클라이언트 준비 중</h2>
-<p>이 화면은 외부 게임 사이트로 이동하지 않습니다. 자체 호스팅 클라이언트 파일이 <code>/client/</code> 경로에 배치되면 이 화면 안에서 실행하도록 연결됩니다.</p>
-<p>현재 저장소에는 재배포 권한이 확인된 완성 클라이언트 빌드가 없어 게임 실행 파일을 아직 포함하지 않았습니다. 파일이 없는 상태에서 실행되는 것처럼 표시하지 않도록 대기 화면을 표시합니다.</p>
-</div>
-<iframe id="client-frame" class="game-frame hidden" title="MinHub Eaglercraft Client" allow="fullscreen; gamepad" referrerpolicy="same-origin"></iframe>
-</section>
-<div class="game-toolbar" id="invite-actions" hidden><div><p class="eyebrow">INVITATION</p><strong id="invite-code"></strong></div><div><button class="secondary" id="copy-code" type="button">게임 코드 복사</button><button class="secondary" id="copy-link" type="button">초대 링크 복사</button></div></div>
-<p class="form-note" id="world-note">공유 월드에 참가하려면 클라이언트 빌드가 배치된 뒤 초대 코드 입력 기능을 연결해야 합니다.</p>
-</main>
-<script>
-(async()=>{
- const params=new URLSearchParams(location.search),roomId=params.get("room");
- if(!roomId)return;
- try{
-  const res=await fetch("/api/rooms?id="+encodeURIComponent(roomId));
-  const data=await res.json();
-  if(!res.ok)throw new Error(data.error||"월드 정보를 불러오지 못했습니다.");
-  document.querySelector("#world-title").textContent=data.room.name;
-  document.querySelector("#world-note").textContent="월드 초대 정보입니다. 게임 클라이언트가 연결되면 이 코드로 참가할 수 있습니다.";
-  document.querySelector("#invite-code").textContent=data.room.joinCode;
-  document.querySelector("#invite-actions").hidden=false;
-  document.querySelector("#copy-code").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(data.room.joinCode);document.querySelector("#world-note").textContent="게임 참가 코드를 복사했습니다.";}catch{document.querySelector("#world-note").textContent="게임 참가 코드: "+data.room.joinCode;}});
-  document.querySelector("#copy-link").addEventListener("click",async()=>{const link=location.href;try{await navigator.clipboard.writeText(link);document.querySelector("#world-note").textContent="초대 링크를 복사했습니다.";}catch{document.querySelector("#world-note").textContent="초대 링크: "+link;}});
- }catch(e){document.querySelector("#world-note").textContent=e.message;}
-})();
-</script>
-</body>
-</html>
+<section id="lobby" class="lobby"><p class="eyebrow">MINWORLD · ORIGINAL BLOCK SANDBOX</p><h1>나만의 블록 월드</h1><p>브라우저에서 바로 실행되는 MinWorld 테스트 게임입니다. 블록을 놓고, 지형을 쌓고, 초대 링크로 친구와 함께 편집할 수 있습니다.</p><div class="lobby-grid"><div><h3>새 월드 만들기</h3><input id="world-name" maxlength="32" placeholder="월드 이름"><button id="start-world" class="primary">월드 생성 · 호스트 시작</button></div><div><h3>초대 링크로 참가</h3><input id="invite-input" placeholder="월드 코드 또는 링크"><button id="join-world" class="secondary">월드 참가</button></div></div><p id="notice" class="notice" role="status">호스트는 MinHub 계정 로그인이 필요합니다. 참가자는 초대 링크만 있으면 됩니다.</p><p><a href="/" class="secondary">월드 디렉터리로 돌아가기</a></p></section>
+<section id="game-ui" class="game-ui hidden"><div class="game-main"><div class="gamebar"><div><strong id="room-label">MINWORLD</strong><br><span id="net-status">오프라인</span></div><div><span id="save-state">저장 대기</span> · <button id="save-now" class="toolbtn">저장</button> <button id="leave" class="toolbtn">나가기</button></div></div><div class="stage"><canvas id="world" aria-label="MinWorld block sandbox"></canvas></div><div class="mobile-controls"><span></span><button data-move="0,-1">↑</button><span></span><button data-move="-1,0">←</button><button data-move="0,1">↓</button><button data-move="1,0">→</button></div><p id="notice" class="notice" role="status">블록을 눌러 설치하고 WASD 또는 방향키로 이동하세요.</p></div>
+<aside class="side"><h3>BLOCK INVENTORY</h3><div class="blocks"><button data-block="grass" class="active">잔디</button><button data-block="dirt">흙</button><button data-block="stone">돌</button><button data-block="wood">나무</button><button data-block="sand">모래</button><button data-block="water">물</button></div><div class="toolset"><button id="raise" class="toolbtn">현재 위치 쌓기</button><button id="remove" class="toolbtn">현재 위치 제거</button></div><h3>INVITE FRIENDS</h3><div class="sharebox"><input id="share-link" readonly><button id="copy-link" class="toolbtn">링크</button></div><p>월드 코드: <b id="room-code-label">URL에 포함</b><button id="copy-code" class="toolbtn">코드 복사</button></p><p>호스트가 접속 중일 때 P2P로 연결됩니다. 호스트가 나가면 월드 공유도 종료됩니다.</p></aside></section>
+</main><script src="/game/client.js" defer></script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>MinHub World</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">MINHUB <span>WORLD</span></a>
+    <div class="account"><span id="account-status">로그인 연결 대기</span><a href="#" id="login-link">MinHub 로그인</a></div>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">MINHUB GAMING</p>
+      <h1>나만의 월드에서<br><span>함께 플레이</span></h1>
+      <p class="sub">브라우저에서 실행하는 Eaglercraft 기반 마인크래프트 허브</p>
+      <div class="actions">
+        <a class="primary" href="/game/">게임 실행</a>
+        <a class="secondary" href="#multiplayer">멀티플레이</a>
+      </div>
+    </section>
+    <section class="panel" id="multiplayer">
+      <div class="section-head"><div><p class="eyebrow">MULTIPLAYER</p><h2>멀티플레이 월드</h2></div><button id="refresh">새로고침</button></div>
+      <div class="room-create">
+        <label for="room-name">월드 이름</label>
+        <input id="room-name" maxlength="32" placeholder="예: 친구들과 생존하기">
+        <button class="primary" id="create-room">월드 만들기</button>
+      </div>
+      <p id="notice" class="notice">월드 목록을 불러오는 중…</p>
+      <div id="rooms" class="rooms"></div>
+    </section>
+    <section class="notice-panel">
+      <strong>현재 개발 단계</strong>
+      <p>사이트와 월드 대기실의 기본 구조입니다. 실제 게임 클라이언트와 Eaglercraft 멀티플레이 연결은 클라이언트 버전 및 공유 월드 방식에 맞춰 추가 연결해야 합니다.</p>
+    </section>
+  </main>
+  <footer>MinHub World · MinHub 계정 연동 예정</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,7 +1,6 @@
 let currentUser=null;
 const roomsEl=document.querySelector("#rooms"),noticeEl=document.querySelector("#notice"),form=document.querySelector("#create-form"),refreshButton=document.querySelector("#refresh");
 const accountStatus=document.querySelector("#account-status"),accountLink=document.querySelector("#account-link"),logoutButton=document.querySelector("#logout");
-const GAME_URL="https://dev.eaglercraft.com/play?version=1.8.8";
 const modeLabel=mode=>mode==="creative"?"CREATIVE":"SURVIVAL";
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function api(path,options={}){const response=await fetch(path,{credentials:"same-origin",...options});const data=await response.json().catch(()=>({error:"서버 응답을 읽을 수 없습니다."}));if(!response.ok){const error=new Error(data.error||"요청에 실패했습니다.");error.status=response.status;throw error;}return data;}

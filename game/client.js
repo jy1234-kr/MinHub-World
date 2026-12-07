@@ -58,7 +58,7 @@ $("#raise").addEventListener("click",()=>modify(Math.round(player.x),Math.round(
 $("#remove").addEventListener("click",()=>modify(Math.round(player.x),Math.round(player.y),"remove"));
 $("#copy-link").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);notice.textContent="초대 링크 복사 완료";}catch{notice.textContent="주소창의 링크를 복사하세요.";}});$("#copy-code").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(roomId);notice.textContent="월드 코드 복사 완료";}catch{notice.textContent="월드 코드: "+roomId;}});
 $("#save-now").addEventListener("click",saveWorld);
-$("#leave").addEventListener("click",async()=>{if(roomId)await fetch("/api/rtc?room="+roomId,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"leave",peer:peerId})}).catch(()=>{});clearTimeout(pollTimer);clearInterval(saveTimer);location.href="/";});
+$("#leave").addEventListener("click",async()=>{if(role==="host")await saveWorld();if(roomId)await fetch("/api/rtc?room="+roomId,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"leave",peer:peerId})}).catch(()=>{});clearTimeout(pollTimer);clearInterval(saveTimer);location.href="/";});
 $("#start-world").addEventListener("click",()=>createRoom().catch(e=>lobbyNotice.textContent=e.message));
 $("#join-world").addEventListener("click",()=>joinRoom($("#invite-input").value.trim()).catch(e=>lobbyNotice.textContent=e.message));
 if(roomParam){$("#invite-input").value=roomParam;joinRoom(roomParam).catch(e=>lobbyNotice.textContent=e.message);}

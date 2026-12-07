@@ -1,0 +1,4 @@
+const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
+const enc=new TextEncoder(),hash=async value=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(value))),b=>b.toString(16).padStart(2,"0")).join("");
+const readCookie=request=>(request.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("mh_world_owner="))?.slice(15)||"";
+export async function onRequest({request,env}){if(request.method!=="GET")return json({error:"Method not allowed"},405,{allow:"GET"});const token=readCookie(request);if(!token)return json({user:null});const user=await env.DB.prepare("SELECT user_id AS id,username,nickname FROM world_sessions WHERE token_hash=? AND expires_at>?").bind(await hash(token),Date.now()).first();return json({user:user||null});}

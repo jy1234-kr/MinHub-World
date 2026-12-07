@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101410">
-  <meta name="description" content="MinHub World - Eaglercraft 서버 허브">
+  <meta name="description" content="MinHub World - MinWorld 브라우저 블록 월드와 실시간 멀티플레이">
   <title>MinHub World</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="/">MINHUB<span>/WORLD</span></a>
-    <nav><span id="account-status">계정 확인 중</span><a id="account-link" href="https://minhub2.mintube.workers.dev/go/minworld">MinHub 로그인</a><button id="logout" class="quiet" hidden>로그아웃</button><a href="#worlds">월드 목록</a><a href="#create">월드 등록</a></nav>
+    <nav><span id="account-status">계정 확인 중</span><a id="account-link" href="https://minhub2.mintube.workers.dev/go/minworld">MinHub 계정으로 로그인</a><button id="logout" class="quiet" hidden>로그아웃</button><a href="#worlds">월드 목록</a><a href="#create">월드 등록</a></nav>
   </header>
   <main>
     <section class="hero">
-      <p class="eyebrow">BROWSER MINECRAFT NETWORK</p>
-      <h1>같은 월드에서<br><span>다시 만나자.</span></h1>
-      <p class="sub">Eaglercraft Shared Worlds로 친구와 서버 없이 함께 플레이하세요.</p>
+      <p class="eyebrow">MINWORLD · BROWSER BLOCK SANDBOX</p>
+      <h1>블록을 만들고<br><span>친구와 함께하자.</span></h1>
+      <p class="sub">브라우저에서 월드를 만들고 초대 링크로 친구와 함께 건설하세요.</p>
       <div class="actions"><a class="primary" href="#worlds">월드 찾기 <span>↘</span></a><a class="secondary" href="#create">새 월드 등록</a></div>
-      <div class="hero-meta"><span>01 / P2P Shared Worlds</span><span>02 / 초대 코드</span><span>03 / 브라우저에서 바로 실행</span></div>
+      <div class="hero-meta"><span>01 / Original Block Sandbox</span><span>02 / 실시간 P2P</span><span>03 / 자동 월드 저장</span></div>
     </section>
     <section class="section" id="worlds">
       <div class="section-head"><div><p class="eyebrow">PUBLIC ROOMS</p><h2>열린 월드</h2></div><button id="refresh" class="quiet">↻ 새로고침</button></div>
@@ -27,18 +27,18 @@
       <div id="rooms" class="rooms"></div>
     </section>
     <section class="section create-section" id="create">
-      <div class="section-head"><div><p class="eyebrow">CREATE A SHARED WORLD</p><h2>공유 월드 등록</h2></div><span class="counter">P2P / 01</span></div>
-      <div class="create-guide"><p>자체 호스팅 게임 클라이언트가 준비되면 MinHub 내부에서 월드를 실행하고 초대 코드를 등록할 수 있습니다. 현재는 클라이언트 빌드 파일이 아직 배포되지 않았습니다.</p><a class="secondary" href="/game/">MinHub에서 게임 실행</a></div>
+      <div class="section-head"><div><p class="eyebrow">CREATE A SHARED WORLD</p><h2>블록 월드 등록</h2></div><span class="counter">P2P / 01</span></div>
+      <div class="create-guide"><p>MinWorld는 자체 제작 브라우저 게임입니다. 월드 생성 후 초대 링크를 공유하면 친구가 접속해 함께 블록을 편집할 수 있습니다.</p><a class="secondary" href="/game/">MinHub에서 게임 실행</a></div>
       <form id="create-form">
         <div class="field"><label for="room-name">월드 이름</label><input id="room-name" name="name" maxlength="32" minlength="2" placeholder="예: 친구들과 생존하기" required></div>
-        <div class="field"><label for="join-code">Eaglercraft 초대 코드</label><input id="join-code" name="joinCode" maxlength="12" minlength="4" autocomplete="off" placeholder="예: ABCDE" required></div>
+        <div class="field"><label for="join-code">초대 코드 (선택)</label><input id="join-code" name="joinCode" maxlength="12" autocomplete="off" placeholder="비워두면 자동 생성"></div>
         <div class="field"><label for="mode">게임 모드</label><select id="mode" name="mode"><option value="survival">Survival</option><option value="creative">Creative</option></select></div>
         <button class="primary submit" type="submit">월드 등록 <span>＋</span></button>
       </form>
-      <p class="form-note">공유 월드는 호스트 브라우저가 월드를 직접 실행하는 P2P 방식입니다. 호스트가 게임을 종료하면 다른 참가자도 연결이 끊깁니다.</p>
+      <p class="form-note">호스트 브라우저가 월드를 실행하며 참가자끼리 WebRTC로 연결됩니다. 호스트가 나가면 실시간 연결은 종료되지만 저장된 월드는 다시 불러올 수 있습니다.</p>
     </section>
     <section class="technical-note">
-      <span class="note-mark">i</span><div><strong>서버리스 연결 구조</strong><p>게임 데이터는 참가자 브라우저 사이에서 WebRTC로 전송되고, relay는 연결을 중개합니다. MinHub는 월드 이름과 초대 코드만 저장하며 게임 월드 파일은 저장하지 않습니다.</p></div>
+      <span class="note-mark">i</span><div><strong>실시간 연결 구조</strong><p>게임 상태는 WebRTC 데이터 채널로 참가자 사이에 동기화됩니다. 월드 소유자의 저장 데이터는 MinHub D1에 보관되며, 호스트가 다시 열어 이어서 플레이할 수 있습니다.</p></div>
     </section>
   </main>
   <footer><span>MINHUB / WORLD</span><span>Independent game service · 2026</span></footer>

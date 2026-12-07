@@ -17,9 +17,9 @@
     <section class="hero">
       <p class="eyebrow">BROWSER MINECRAFT NETWORK</p>
       <h1>같은 월드에서<br><span>다시 만나자.</span></h1>
-      <p class="sub">Eaglercraft 서버를 등록하고 참가 코드를 공유하는 MinHub 게임 허브.</p>
+      <p class="sub">Eaglercraft Shared Worlds로 친구와 서버 없이 함께 플레이하세요.</p>
       <div class="actions"><a class="primary" href="#worlds">월드 찾기 <span>↘</span></a><a class="secondary" href="#create">새 월드 등록</a></div>
-      <div class="hero-meta"><span>01 / 서버 디렉터리</span><span>02 / 참가 코드</span><span>03 / 브라우저 플레이 준비</span></div>
+      <div class="hero-meta"><span>01 / P2P Shared Worlds</span><span>02 / 초대 코드</span><span>03 / 브라우저에서 바로 실행</span></div>
     </section>
     <section class="section" id="worlds">
       <div class="section-head"><div><p class="eyebrow">PUBLIC ROOMS</p><h2>열린 월드</h2></div><button id="refresh" class="quiet">↻ 새로고침</button></div>
@@ -27,17 +27,18 @@
       <div id="rooms" class="rooms"></div>
     </section>
     <section class="section create-section" id="create">
-      <div class="section-head"><div><p class="eyebrow">REGISTER A SERVER</p><h2>월드 등록</h2></div><span class="counter">NEW / 01</span></div>
+      <div class="section-head"><div><p class="eyebrow">CREATE A SHARED WORLD</p><h2>공유 월드 등록</h2></div><span class="counter">P2P / 01</span></div>
+      <div class="create-guide"><p>먼저 Eaglercraft에서 싱글플레이 월드를 열고 <b>ESC → Invite → Start Shared World</b>를 누르세요. 표시된 초대 코드를 아래에 입력하면 MinHub 목록에 등록됩니다.</p><a class="secondary" href="https://dev.eaglercraft.com/play?version=1.8.8" target="_blank" rel="noopener">Eaglercraft 실행 ↗</a></div>
       <form id="create-form">
         <div class="field"><label for="room-name">월드 이름</label><input id="room-name" name="name" maxlength="32" minlength="2" placeholder="예: 친구들과 생존하기" required></div>
-        <div class="field"><label for="server-address">Eaglercraft 서버 주소 <small>선택 사항 · wss://</small></label><input id="server-address" name="serverAddress" maxlength="240" placeholder="wss://play.example.net"></div>
+        <div class="field"><label for="join-code">Eaglercraft 초대 코드</label><input id="join-code" name="joinCode" maxlength="12" minlength="4" autocomplete="off" placeholder="예: ABCDE" required></div>
         <div class="field"><label for="mode">게임 모드</label><select id="mode" name="mode"><option value="survival">Survival</option><option value="creative">Creative</option></select></div>
         <button class="primary submit" type="submit">월드 등록 <span>＋</span></button>
       </form>
-      <p class="form-note">이 기능은 서버 정보와 참가 코드를 등록합니다. 실제 Minecraft 서버 프로세스는 별도 호스트에서 실행해야 합니다.</p>
+      <p class="form-note">공유 월드는 호스트 브라우저가 월드를 직접 실행하는 P2P 방식입니다. 호스트가 게임을 종료하면 다른 참가자도 연결이 끊깁니다.</p>
     </section>
     <section class="technical-note">
-      <span class="note-mark">!</span><div><strong>실제 멀티플레이 연결에 관하여</strong><p>Cloudflare Pages는 Eaglercraft 게임 서버를 직접 실행하지 않습니다. 등록한 서버 주소는 별도 Eaglercraft 호환 서버의 WSS 주소여야 하며, 브라우저 게임 클라이언트 연결은 다음 단계에서 추가됩니다.</p></div>
+      <span class="note-mark">i</span><div><strong>서버리스 연결 구조</strong><p>게임 데이터는 참가자 브라우저 사이에서 WebRTC로 전송되고, relay는 연결을 중개합니다. MinHub는 월드 이름과 초대 코드만 저장하며 게임 월드 파일은 저장하지 않습니다.</p></div>
     </section>
   </main>
   <footer><span>MINHUB / WORLD</span><span>Independent game service · 2026</span></footer>

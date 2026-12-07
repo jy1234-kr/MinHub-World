@@ -3,41 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#101410">
+  <meta name="description" content="MinHub World - Eaglercraft 서버 허브">
   <title>MinHub World</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/">MINHUB <span>WORLD</span></a>
-    <div class="account"><span id="account-status">로그인 연결 대기</span><a href="#" id="login-link">MinHub 로그인</a></div>
+    <a class="brand" href="/">MINHUB<span>/WORLD</span></a>
+    <nav><a href="#worlds">월드 목록</a><a href="#create">월드 등록</a><a href="https://minhub2.mintube.workers.dev/" target="_blank" rel="noopener">MinHub 계정</a></nav>
   </header>
   <main>
     <section class="hero">
-      <p class="eyebrow">MINHUB GAMING</p>
-      <h1>나만의 월드에서<br><span>함께 플레이</span></h1>
-      <p class="sub">브라우저에서 실행하는 Eaglercraft 기반 마인크래프트 허브</p>
-      <div class="actions">
-        <a class="primary" href="/game/">게임 실행</a>
-        <a class="secondary" href="#multiplayer">멀티플레이</a>
-      </div>
+      <p class="eyebrow">BROWSER MINECRAFT NETWORK</p>
+      <h1>같은 월드에서<br><span>다시 만나자.</span></h1>
+      <p class="sub">Eaglercraft 서버를 등록하고 참가 코드를 공유하는 MinHub 게임 허브.</p>
+      <div class="actions"><a class="primary" href="#worlds">월드 찾기 <span>↘</span></a><a class="secondary" href="#create">새 월드 등록</a></div>
+      <div class="hero-meta"><span>01 / 서버 디렉터리</span><span>02 / 참가 코드</span><span>03 / 브라우저 플레이 준비</span></div>
     </section>
-    <section class="panel" id="multiplayer">
-      <div class="section-head"><div><p class="eyebrow">MULTIPLAYER</p><h2>멀티플레이 월드</h2></div><button id="refresh">새로고침</button></div>
-      <div class="room-create">
-        <label for="room-name">월드 이름</label>
-        <input id="room-name" maxlength="32" placeholder="예: 친구들과 생존하기">
-        <button class="primary" id="create-room">월드 만들기</button>
-      </div>
-      <p id="notice" class="notice">월드 목록을 불러오는 중…</p>
+    <section class="section" id="worlds">
+      <div class="section-head"><div><p class="eyebrow">PUBLIC ROOMS</p><h2>열린 월드</h2></div><button id="refresh" class="quiet">↻ 새로고침</button></div>
+      <p id="notice" class="notice" role="status">목록을 불러오는 중…</p>
       <div id="rooms" class="rooms"></div>
     </section>
-    <section class="notice-panel">
-      <strong>현재 개발 단계</strong>
-      <p>사이트와 월드 대기실의 기본 구조입니다. 실제 게임 클라이언트와 Eaglercraft 멀티플레이 연결은 클라이언트 버전 및 공유 월드 방식에 맞춰 추가 연결해야 합니다.</p>
+    <section class="section create-section" id="create">
+      <div class="section-head"><div><p class="eyebrow">REGISTER A SERVER</p><h2>월드 등록</h2></div><span class="counter">NEW / 01</span></div>
+      <form id="create-form">
+        <div class="field"><label for="room-name">월드 이름</label><input id="room-name" name="name" maxlength="32" minlength="2" placeholder="예: 친구들과 생존하기" required></div>
+        <div class="field"><label for="server-address">Eaglercraft 서버 주소 <small>선택 사항 · wss://</small></label><input id="server-address" name="serverAddress" maxlength="240" placeholder="wss://play.example.net"></div>
+        <div class="field"><label for="mode">게임 모드</label><select id="mode" name="mode"><option value="survival">Survival</option><option value="creative">Creative</option></select></div>
+        <button class="primary submit" type="submit">월드 등록 <span>＋</span></button>
+      </form>
+      <p class="form-note">이 기능은 서버 정보와 참가 코드를 등록합니다. 실제 Minecraft 서버 프로세스는 별도 호스트에서 실행해야 합니다.</p>
+    </section>
+    <section class="technical-note">
+      <span class="note-mark">!</span><div><strong>실제 멀티플레이 연결에 관하여</strong><p>Cloudflare Pages는 Eaglercraft 게임 서버를 직접 실행하지 않습니다. 등록한 서버 주소는 별도 Eaglercraft 호환 서버의 WSS 주소여야 하며, 브라우저 게임 클라이언트 연결은 다음 단계에서 추가됩니다.</p></div>
     </section>
   </main>
-  <footer>MinHub World · MinHub 계정 연동 예정</footer>
-  <script src="/app.js"></script>
+  <footer><span>MINHUB / WORLD</span><span>Independent game service · 2026</span></footer>
+  <script src="/app.js" defer></script>
 </body>
 </html>

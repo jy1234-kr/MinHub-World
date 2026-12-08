@@ -10,33 +10,27 @@
 .top{height:58px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #343d32;background:#151b15}
 .brand{color:#edf2e8;text-decoration:none;font-weight:800;letter-spacing:1.5px}.brand span{color:#a6c875}
 .nav{display:flex;gap:18px}.nav a{color:#aab5a5;text-decoration:none;font-size:12px}
-main{max-width:920px;margin:9vh auto;padding:24px}
-.panel{border:1px solid #394436;background:#151b15;padding:clamp(22px,5vw,48px)}
-.kicker{font-size:11px;letter-spacing:2px;color:#a6c875}
-h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:16px 0}
+main{max-width:920px;margin:8vh auto;padding:24px}.panel{border:1px solid #394436;background:#151b15;padding:clamp(22px,5vw,48px)}
+.kicker{font-size:11px;letter-spacing:2px;color:#a6c875}h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:16px 0}
 p{max-width:680px;color:#aab5a5;line-height:1.8;font-size:14px}
-.rule{height:1px;background:#394436;margin:26px 0}
-.status{display:inline-block;border:1px solid #8d7440;color:#e0c58a;padding:7px 10px;font-size:11px;letter-spacing:1px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.actions a{display:inline-block;padding:12px 16px;text-decoration:none;font-size:12px;font-weight:700}
+.status{display:inline-block;border:1px solid #536b42;color:#b7d58a;padding:7px 10px;font-size:11px;letter-spacing:1px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.actions a{display:inline-block;padding:13px 18px;text-decoration:none;font-size:12px;font-weight:700}
 .primary{background:#b7d58a;color:#172015}.secondary{border:1px solid #53604d;color:#dce5d4}
-small{color:#7f8b7b;line-height:1.7}
+.rule{height:1px;background:#394436;margin:26px 0}small{color:#7f8b7b;line-height:1.7}
 @media(max-width:600px){.top{height:52px;padding:0 12px}.nav{gap:10px}main{margin:5vh auto;padding:12px}}
-</style>
-</head>
+</style></head>
 <body>
 <header class="top"><a class="brand" href="/">MINHUB<span>/WORLD</span></a><nav class="nav"><a href="/">월드 허브</a><a href="https://minhub2.mintube.workers.dev/go/minworld">MinHub 계정</a></nav></header>
-<main>
-<section class="panel">
-<div class="kicker">MINWORLD / GAME CLIENT</div>
-<h1>게임 클라이언트 연결 준비 중</h1>
-<span class="status">CLIENT NOT CONNECTED</span>
-<p>현재 Eaglercraft 웹 포털은 외부 페이지 안에 게임을 삽입하는 방식의 실행을 허용하지 않아 이 화면에서 불러올 수 없습니다.</p>
-<p>MinWorld 주소를 유지한 채 게임을 실행하려면 제공자가 허용한 임베드 주소 또는 재배포 권한이 확인된 클라이언트 파일이 필요합니다. 권한이 확인되지 않은 게임 파일을 복사하거나 보안 제한을 우회하지는 않습니다.</p>
+<main><section class="panel">
+<div class="kicker">MINWORLD / GAME LAUNCHER</div>
+<h1>Eaglercraft<br>1.8.8</h1>
+<span class="status">PLAYABLE · OFFICIAL LAUNCH</span>
+<p>아래 버튼을 누르면 Eaglercraft 1.8.8 게임이 새 탭에서 실행됩니다. 이 MinWorld 탭은 그대로 유지되며, 친구에게 공유할 때는 MinWorld 게임 페이지 주소를 보내면 됩니다.</p>
+<div class="actions">
+<a class="primary" href="https://eaglercraft.com/play?version=1.8.8" target="_blank" rel="noopener noreferrer">게임 시작 ↗</a>
+<a class="secondary" href="/">MinWorld 홈</a>
+</div>
 <div class="rule"></div>
-<small>이 화면은 오류가 아니라 연결 대기 화면입니다. 클라이언트 제공 조건이 확인되면 이 경로에 연결할 예정입니다. 현재 MinWorld 자체 멀티플레이 서버나 방 생성 기능은 연결되어 있지 않습니다.</small>
-<div class="actions"><a class="primary" href="/">MINWORLD 홈</a><a class="secondary" href="https://minhub2.mintube.workers.dev/go/minworld">MINHUB 계정</a></div>
-</section>
-</main>
-</body>
-</html>
+<p>현재는 제공 사이트의 실행 페이지를 새 탭으로 여는 연결 방식입니다. 외부 사이트의 iframe 삽입 허용이 확인되지 않아 게임 화면을 MinWorld 내부에 직접 넣지는 않았습니다. 임의 클라이언트 파일 복사나 보안 제한 우회는 사용하지 않습니다.</p>
+<small>멀티플레이는 게임 안의 Multiplayer 메뉴에서 서버를 선택하거나 Shared Worlds 기능을 이용할 수 있습니다. MinWorld 전용 서버와 MinHub 계정 자동 연동은 아직 구성되지 않았습니다.</small>
+</section></main></body></html>
